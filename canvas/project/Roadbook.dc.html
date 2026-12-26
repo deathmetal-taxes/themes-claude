@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roadbook theme preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.day{--s0:#f0ead9;--s1:#f7f2e4;--s2:#fbf8ee;--tx:#24211b;--mu:#655f50;--ln:#cfc6ad;--ac:#1f6a8a;--wn:#7d5c00;--ok:#3d6e3a;--pr:#7b4a86;--ctr:#c2a373;--rt:#c2452d;--nt:#f6df7a;--ntx:#24211b;--tp:#e9dcae;--glow:#ffd98a;--sh:#24211b33}
+.night{--s0:#0e1719;--s1:#152124;--s2:#1c2b2f;--tx:#dfeae6;--mu:#94a8a4;--ln:#26393d;--ac:#62c6d4;--wn:#e0bd4a;--ok:#86c98c;--pr:#c3a3e6;--ctr:#2c5650;--rt:#ff8a5c;--nt:#cdb85a;--ntx:#1c1a12;--tp:#8e7f3e;--glow:#ffd98a;--sh:#00000066}
+.day .n,.night .d{display:none}
+@keyframes march{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}
+.rt{animation:march 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.dust,.tw,.rt,.needle{animation:none}}
+</style>
+</helmet>
+<div style="width: 1400px; height: 880px; box-sizing: border-box; padding: 34px 40px; display: flex; flex-direction: column; gap: 20px; background: #f3f1ec; color: #1c1a17; font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<header style="display: flex; align-items: baseline; gap: 18px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800">Roadbook</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #55514a">A paper topo map and rally notes by day. A GPS screen at night.</p>
+</header>
+<div style="display: flex; gap: 40px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<section class="{{ m.cls }}" style="position: relative; flex: none; width: 640px; height: 740px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: var(--s0); color: var(--tx); border: 1px solid var(--ln); font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<svg aria-hidden="true" viewBox="0 0 640 740" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<path d="M0 420 H640 M0 500 H640 M0 580 H640 M80 392 V740 M160 392 V740 M240 392 V740 M320 392 V740 M400 392 V740 M480 392 V740 M560 392 V740" stroke-width="1" fill="none" opacity="0.6" style="stroke: var(--ln)"></path>
+<g fill="none" transform="rotate(-14 190 560)" style="stroke: var(--ctr)"><ellipse cx="190" cy="560" rx="210" ry="120" stroke-width="1.3"></ellipse><ellipse cx="190" cy="560" rx="170" ry="96" stroke-width="1.3"></ellipse><ellipse cx="190" cy="560" rx="130" ry="72" stroke-width="2.4"></ellipse><ellipse cx="190" cy="560" rx="92" ry="50" stroke-width="1.3"></ellipse><ellipse cx="190" cy="560" rx="56" ry="30" stroke-width="1.3"></ellipse><ellipse cx="190" cy="560" rx="24" ry="12" stroke-width="2.4"></ellipse></g>
+<g fill="none" transform="rotate(18 500 470)" style="stroke: var(--ctr)"><ellipse cx="500" cy="470" rx="150" ry="84" stroke-width="1.3"></ellipse><ellipse cx="500" cy="470" rx="112" ry="62" stroke-width="2.4"></ellipse><ellipse cx="500" cy="470" rx="76" ry="42" stroke-width="1.3"></ellipse><ellipse cx="500" cy="470" rx="42" ry="22" stroke-width="1.3"></ellipse></g>
+<path class="rt" d="M-10 650 C110 610 150 500 300 520 S440 610 470 540 S560 440 660 430" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 8" style="stroke: var(--rt)"></path>
+<g stroke-width="3" style="fill: var(--s0); stroke: var(--ac)"><circle cx="300" cy="520" r="7"></circle><circle cx="470" cy="540" r="7"></circle></g>
+<g font-family="ui-monospace,Consolas,monospace" font-size="11" style="fill: var(--mu)"><text x="312" y="512">WPT 014</text><text x="398" y="532">WPT 015</text><text x="46" y="424">N</text></g>
+<path d="M42 458 L50 432 L58 458 L50 451 Z" style="fill: var(--tx)"></path>
+<g transform="translate(492 566) scale(0.62)">
+<ellipse cx="100" cy="77" rx="96" ry="4" fill="#000000" opacity="0.2"></ellipse>
+<circle cx="28" cy="25" r="12" fill="#161616"></circle><circle cx="28" cy="25" r="5.5" fill="#70757a"></circle>
+<path d="M62 29 V14 H46 L40 29" stroke="#26282b" stroke-width="2.5" stroke-linejoin="round" fill="none"></path>
+<path d="M6 52 V31 Q6 29 8 29 H66 L72 10 Q73 8 76 8 H122 Q126 8 128 11 L141 29 L184 32 Q194 33 194 41 V52 Z" fill="#f6f6f3" stroke="#33363a" stroke-width="1.2"></path>
+<path d="M77 13 H97 V28 H73 Z M101 13 H121 L132 28 H101 Z" fill="#2b3640"></path>
+<path d="M99 29 V46 M70 29 V46 M136 29 V46" stroke="#c2c2bd" stroke-width="1" fill="none"></path>
+<path d="M64 47 H136 V52 H64 Z M184 44 H198 L196 52 H184 Z M2 44 H10 V52 H4 Z" fill="#26282b"></path>
+<path d="M23 55 A21 21 0 0 1 65 55 Z M135 55 A21 21 0 0 1 177 55 Z" fill="#26282b"></path>
+<circle cx="44" cy="59" r="18" fill="#141414"></circle><circle cx="156" cy="59" r="18" fill="#141414"></circle>
+<circle cx="44" cy="59" r="8" fill="#8d9195"></circle><circle cx="156" cy="59" r="8" fill="#8d9195"></circle>
+<circle cx="44" cy="59" r="3" fill="#26282b"></circle><circle cx="156" cy="59" r="3" fill="#26282b"></circle>
+<path d="M96 8 H125" stroke="#26282b" stroke-width="1.5" fill="none"></path>
+<g fill="#26282b"><circle cx="100" cy="5" r="3"></circle><circle cx="107" cy="5" r="3"></circle><circle cx="114" cy="5" r="3"></circle><circle cx="121" cy="5" r="3"></circle></g>
+<g class="n" style="fill: var(--glow)"><circle cx="100" cy="5" r="2.1"></circle><circle cx="107" cy="5" r="2.1"></circle><circle cx="114" cy="5" r="2.1"></circle><circle cx="121" cy="5" r="2.1"></circle></g>
+<rect x="186" y="33" width="7" height="4" fill="#ffd98a"></rect>
+<rect x="6" y="32" width="3" height="8" fill="#c8362b"></rect>
+</g>
+<path d="M494 622 H614 M494 617 V627 M554 619 V625 M614 617 V627" fill="none" stroke-width="1.5" style="stroke: var(--tx)"></path>
+</svg>
+<div style="position: relative; display: flex; flex-direction: column; height: 100%">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--s1); border-bottom: 1px solid var(--ln); font: 13px/18px system-ui,-apple-system,Segoe UI,sans-serif">
+<span style="font-weight: 600">Fuel plan for the desert loop</span>
+<span style="color: var(--mu)">{{ m.label }}</span>
+<span aria-hidden="true" style="margin-left: auto; display: flex; gap: 6px">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--s0)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ac)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ok)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--wn)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--pr)"></span>
+</span>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 26px">
+<div style="align-self: flex-end; max-width: 430px; position: relative; padding: 15px 16px 12px; background: var(--nt); color: var(--ntx); border-radius: 2px; box-shadow: 0 3px 8px var(--sh); transform: rotate(-1deg)">
+<span aria-hidden="true" style="position: absolute; top: -7px; left: 40%; width: 64px; height: 14px; background: var(--tp); opacity: 0.85; transform: rotate(-2deg)"></span>
+<p style="margin: 0; font-size: 15px; line-height: 23px">Plan fuel stops for Saturday's 340-mile desert loop.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 2px; border-bottom: 1px dotted var(--mu); font: 12.5px/18px ui-monospace,Consolas,monospace; color: var(--mu)">
+<span style="font-weight: 700; color: var(--ac)">WPT 014</span><span aria-hidden="true">▸</span><span>Read routes/desert-loop.gpx</span>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); background: var(--s1); border: 1.5px solid var(--tx); border-radius: 2px">
+<div aria-hidden="true" style="display: flex; justify-content: center; padding-top: 14px; border-right: 1.5px solid var(--tx)">
+<svg width="36" height="50" viewBox="0 0 36 50"><path d="M18 46 V12 M18 28 L5 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path><path d="M18 2 L25 14 H11 Z" fill="currentColor"></path><circle cx="18" cy="46" r="3.5" fill="currentColor"></circle></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
+<h2 style="margin: 0; font: 700 13px/18px ui-monospace,Consolas,monospace; letter-spacing: 1.5px; text-transform: uppercase">Two fuel stops</h2>
+<p style="margin: 0; font-size: 15px; line-height: 23px">Soft sand cuts range to about 190 miles, so the loop needs two stops. Top off at mile 118 and again at mile 231.</p>
+<pre style="margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--s2); border: 1px solid var(--ln); font: 12.5px/18px ui-monospace,Consolas,monospace; white-space: pre-wrap"><span style="color: var(--ac)">const</span> <span style="color: var(--wn)">range</span> = <span style="color: var(--wn)">tankGal</span> * <span style="color: var(--wn)">mpg</span> * <span style="color: var(--pr)">0.9</span>  <span style="color: var(--mu)">// keep 10% back</span></pre>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 8px 12px; background: var(--s1); border: 1px solid var(--ln); font-size: 12.5px; line-height: 18px; white-space: nowrap; border-radius: 2px; border-color: var(--tx); font-family: ui-monospace,Consolas,monospace"><span style="font-weight: 700">RANGE</span><span aria-hidden="true" style="display: block; flex: none; width: 150px; height: 8px; background: var(--ln); overflow: hidden; height: 10px; box-sizing: border-box; border: 1px solid var(--tx); background: var(--s2)"><span style="display: block; width: 62%; height: 100%; background: var(--ac)"></span></span><span style="color: var(--mu)">62% context left</span><span style="margin-left: auto; color: var(--mu)">Mile 214</span><span style="font-weight: 700; color: var(--ac)">Checking the roadbook…</span></div>
+<div style="display: flex; align-items: center; margin: 10px 18px 16px; padding: 12px 14px; background: var(--s2); border: 1px solid var(--ln); border-radius: 12px; font: 14px/20px system-ui,-apple-system,Segoe UI,sans-serif; color: var(--mu)">
+<span>Reply to Claude…</span><span style="margin-left: auto; font-size: 12px">The message box keeps the app's own look</span>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{ cls: 'day', label: 'Light mode' }, { cls: 'night', label: 'Dark mode' }] };
+}
+}
+</script>
+</body>
+</html>

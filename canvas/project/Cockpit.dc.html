@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cockpit theme preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.day{--s0:#e4e7ea;--s1:#eef0f2;--s2:#f6f7f8;--tx:#14171a;--mu:#555e66;--ln:#c3c9cf;--ac:#c43d12;--wn:#7d5d00;--ok:#2f7040;--pr:#6a4fb0;--glow:#ffd98a}
+.night{--s0:#0e1012;--s1:#15181b;--s2:#1d2125;--tx:#e9ecee;--mu:#9aa2a9;--ln:#2c3238;--ac:#ff5f2e;--wn:#e8c14a;--ok:#7fd18b;--pr:#b8a4f2;--glow:#ffd98a}
+.day .n,.night .d{display:none}
+@keyframes sweep{from{transform:rotate(-70deg)}to{transform:rotate(40deg)}}
+.needle{transform:rotate(-20deg);transform-origin:530px 548px;animation:sweep 7s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.dust,.tw,.rt,.needle{animation:none}}
+</style>
+</helmet>
+<div style="width: 1400px; height: 880px; box-sizing: border-box; padding: 34px 40px; display: flex; flex-direction: column; gap: 20px; background: #f3f1ec; color: #1c1a17; font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<header style="display: flex; align-items: baseline; gap: 18px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800">Cockpit</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #55514a">An instrument cluster: tight, squared and technical, with one hot accent.</p>
+</header>
+<div style="display: flex; gap: 40px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<section class="{{ m.cls }}" style="position: relative; flex: none; width: 640px; height: 740px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: var(--s0); color: var(--tx); border: 1px solid var(--ln); font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<svg aria-hidden="true" viewBox="0 0 640 740" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke-width="1" style="stroke: var(--ln)"><path d="M320 560 L-200 740 M320 560 L60 740 M320 560 L240 740 M320 560 L400 740 M320 560 L580 740 M320 560 L840 740 M0 580 H640 M0 606 H640 M0 644 H640 M0 700 H640"></path><path d="M0 560 H640" stroke-width="2"></path></g>
+<g class="n" opacity="0.07" style="fill: var(--glow)"><path d="M294 510 L350 504 V552 L294 518 Z"></path><path d="M294 510 L395 499 V556 L294 518 Z"></path><path d="M294 510 L440 494 V560 L294 518 Z"></path></g>
+<g transform="translate(64 467.6) scale(1.2)">
+<ellipse cx="100" cy="77" rx="96" ry="4" fill="#000000" opacity="0.2"></ellipse>
+<circle cx="28" cy="25" r="12" fill="#161616"></circle><circle cx="28" cy="25" r="5.5" fill="#70757a"></circle>
+<path d="M62 29 V14 H46 L40 29" stroke="#26282b" stroke-width="2.5" stroke-linejoin="round" fill="none"></path>
+<path d="M6 52 V31 Q6 29 8 29 H66 L72 10 Q73 8 76 8 H122 Q126 8 128 11 L141 29 L184 32 Q194 33 194 41 V52 Z" fill="#f6f6f3" stroke="#33363a" stroke-width="1.2"></path>
+<path d="M77 13 H97 V28 H73 Z M101 13 H121 L132 28 H101 Z" fill="#2b3640"></path>
+<path d="M99 29 V46 M70 29 V46 M136 29 V46" stroke="#c2c2bd" stroke-width="1" fill="none"></path>
+<path d="M64 47 H136 V52 H64 Z M184 44 H198 L196 52 H184 Z M2 44 H10 V52 H4 Z" fill="#26282b"></path>
+<path d="M23 55 A21 21 0 0 1 65 55 Z M135 55 A21 21 0 0 1 177 55 Z" fill="#26282b"></path>
+<circle cx="44" cy="59" r="18" fill="#141414"></circle><circle cx="156" cy="59" r="18" fill="#141414"></circle>
+<circle cx="44" cy="59" r="8" fill="#8d9195"></circle><circle cx="156" cy="59" r="8" fill="#8d9195"></circle>
+<circle cx="44" cy="59" r="3" fill="#26282b"></circle><circle cx="156" cy="59" r="3" fill="#26282b"></circle>
+<path d="M96 8 H125" stroke="#26282b" stroke-width="1.5" fill="none"></path>
+<g fill="#26282b"><circle cx="100" cy="5" r="3"></circle><circle cx="107" cy="5" r="3"></circle><circle cx="114" cy="5" r="3"></circle><circle cx="121" cy="5" r="3"></circle></g>
+<g class="n" style="fill: var(--glow)"><circle cx="100" cy="5" r="2.1"></circle><circle cx="107" cy="5" r="2.1"></circle><circle cx="114" cy="5" r="2.1"></circle><circle cx="121" cy="5" r="2.1"></circle></g>
+<rect x="186" y="33" width="7" height="4" fill="#ffd98a"></rect>
+<rect x="6" y="32" width="3" height="8" fill="#c8362b"></rect>
+</g>
+<path d="M465.9 585 A74 74 0 1 1 594.1 585" fill="none" stroke-width="9" style="stroke: var(--mu)"></path>
+<path d="M599.5 522.7 A74 74 0 0 1 594.1 585" fill="none" stroke-width="9" style="stroke: var(--ac)"></path>
+<path d="M465.9 585 A74 74 0 1 1 594.1 585" fill="none" stroke-width="10" stroke-dasharray="3 16" style="stroke: var(--s0)"></path>
+<path class="needle" d="M530 548 L530 490" fill="none" stroke-width="3.5" stroke-linecap="round" style="stroke: var(--ac)"></path>
+<circle cx="530" cy="548" r="7" style="fill: var(--tx)"></circle>
+<text x="530" y="580" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="11" style="fill: var(--mu)">RPM</text>
+</svg>
+<div style="position: relative; display: flex; flex-direction: column; height: 100%">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--s1); border-bottom: 1px solid var(--ln); font: 13px/18px system-ui,-apple-system,Segoe UI,sans-serif">
+<span style="font-weight: 600">Fuel plan for the desert loop</span>
+<span style="color: var(--mu)">{{ m.label }}</span>
+<span aria-hidden="true" style="margin-left: auto; display: flex; gap: 6px">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--s0)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ac)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ok)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--wn)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--pr)"></span>
+</span>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 26px">
+<div style="align-self: flex-end; max-width: 440px; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--s2); border: 1px solid var(--ln); border-radius: 2px">
+<span style="font: 700 10.5px/14px ui-monospace,Consolas,monospace; letter-spacing: 2px; color: var(--ac)">DRIVER</span>
+<p style="margin: 0; font-size: 15px; line-height: 23px">Plan fuel stops for Saturday's 340-mile desert loop.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--s1); border: 1px solid var(--ln); border-radius: 2px; font: 12.5px/18px ui-monospace,Consolas,monospace">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--ok)"></span><span>Read routes/desert-loop.gpx</span><span style="margin-left: auto; font-weight: 700; color: var(--ok)">OK</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 10px; border-top: 2px solid var(--tx)">
+<span style="font: 700 10.5px/14px ui-monospace,Consolas,monospace; letter-spacing: 2px; color: var(--mu)">CO-DRIVER</span>
+<h2 style="margin: 0; font-size: 18px; line-height: 22px; font-weight: 700">Two fuel stops</h2>
+<p style="margin: 0; font-size: 15px; line-height: 23px">Soft sand cuts range to about 190 miles, so the loop needs two stops. Top off at mile 118 and again at mile 231.</p>
+<pre style="margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--s2); border: 1px solid var(--ln); font: 12.5px/18px ui-monospace,Consolas,monospace; white-space: pre-wrap"><span style="color: var(--ac)">const</span> <span style="color: var(--wn)">range</span> = <span style="color: var(--wn)">tankGal</span> * <span style="color: var(--wn)">mpg</span> * <span style="color: var(--pr)">0.9</span>  <span style="color: var(--mu)">// keep 10% back</span></pre>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 8px 12px; background: var(--s1); border: 1px solid var(--ln); font-size: 12.5px; line-height: 18px; white-space: nowrap; border-radius: 2px; font-family: ui-monospace,Consolas,monospace"><span style="font-weight: 700; letter-spacing: 1px">FUEL</span><span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ac)"></span><span style="width: 11px; height: 10px; background: var(--ln)"></span><span style="width: 11px; height: 10px; background: var(--ln)"></span><span style="width: 11px; height: 10px; background: var(--ln)"></span><span style="width: 11px; height: 10px; background: var(--ln)"></span></span><span style="color: var(--mu)">CTX 62%</span><span style="margin-left: auto; color: var(--mu)">TURN 14</span><span style="font-weight: 700; color: var(--ac)">Shifting to 4H…</span></div>
+<div style="display: flex; align-items: center; margin: 10px 18px 16px; padding: 12px 14px; background: var(--s2); border: 1px solid var(--ln); border-radius: 12px; font: 14px/20px system-ui,-apple-system,Segoe UI,sans-serif; color: var(--mu)">
+<span>Reply to Claude…</span><span style="margin-left: auto; font-size: 12px">The message box keeps the app's own look</span>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{ cls: 'day', label: 'Light mode' }, { cls: 'night', label: 'Dark mode' }] };
+}
+}
+</script>
+</body>
+</html>

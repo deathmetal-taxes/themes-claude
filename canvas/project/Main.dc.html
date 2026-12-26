@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Race Day theme preview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.day{--s0:#eadfc8;--s1:#f3ead7;--s2:#f8f2e4;--tx:#261d14;--mu:#6b5a45;--ln:#cdbd9f;--ac:#ad3d16;--wn:#7d6000;--ok:#3f6b2e;--pr:#7a4a8c;--far:#dcc7a2;--mid:#cfae82;--near:#b98f5f;--dust:#f6ecd8;--sun:#f2c66a;--glow:#ffd98a;--hz:#e2b100}
+.night{--s0:#16120e;--s1:#201a14;--s2:#2a231b;--tx:#f2e7d3;--mu:#ab9c85;--ln:#3a3025;--ac:#ff7d45;--wn:#e2b93b;--ok:#8fc270;--pr:#c79adf;--far:#221b14;--mid:#2c2218;--near:#3a2a1c;--dust:#6b5a45;--sun:#f2c66a;--glow:#ffd98a;--hz:#e2b93b}
+.day .n,.night .d{display:none}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-26px)}}
+.dust{animation:drift 8s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.dust,.tw,.rt,.needle{animation:none}}
+</style>
+</helmet>
+<div style="width: 1400px; height: 880px; box-sizing: border-box; padding: 34px 40px; display: flex; flex-direction: column; gap: 20px; background: #f3f1ec; color: #1c1a17; font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<header style="display: flex; align-items: baseline; gap: 18px">
+<h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 800">Race Day</h1>
+<p style="margin: 0; font-size: 16px; line-height: 24px; color: #55514a">Sun-bleached Baja by day. After dark, the night stage under a light bar.</p>
+</header>
+<div style="display: flex; gap: 40px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+<section class="{{ m.cls }}" style="position: relative; flex: none; width: 640px; height: 740px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: var(--s0); color: var(--tx); border: 1px solid var(--ln); font-family: system-ui,-apple-system,Segoe UI,sans-serif">
+<svg aria-hidden="true" viewBox="0 0 640 740" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<circle class="d" cx="548" cy="452" r="30" style="fill: var(--sun)"></circle>
+<g class="n tw" fill="#ffffff"><circle cx="40" cy="420" r="1.4"></circle><circle cx="120" cy="446" r="1"></circle><circle cx="210" cy="410" r="1.6"></circle><circle cx="300" cy="438" r="1"></circle><circle cx="392" cy="416" r="1.3"></circle><circle cx="470" cy="452" r="1"></circle><circle cx="560" cy="424" r="1.5"></circle><circle cx="612" cy="462" r="1"></circle></g>
+<path d="M0 536 H50 L72 506 H168 L192 536 H318 L346 494 H436 L462 536 H640 V740 H0 Z" style="fill: var(--far)"></path>
+<path d="M0 572 Q130 538 270 566 T530 560 T640 562 V740 H0 Z" style="fill: var(--mid)"></path>
+<g style="fill: var(--near)"><rect x="96" y="522" width="10" height="56" rx="5"></rect><rect x="82" y="538" width="8" height="20" rx="4"></rect><rect x="84" y="552" width="16" height="7" rx="3"></rect><rect x="112" y="530" width="8" height="22" rx="4"></rect><rect x="102" y="546" width="16" height="7" rx="3"></rect></g>
+<path d="M0 604 Q210 588 420 600 T640 598 V740 H0 Z" style="fill: var(--near)"></path>
+<g class="dust" style="fill: var(--dust)"><ellipse cx="338" cy="598" rx="34" ry="12" opacity="0.75"></ellipse><ellipse cx="282" cy="590" rx="48" ry="17" opacity="0.55"></ellipse><ellipse cx="212" cy="582" rx="60" ry="21" opacity="0.38"></ellipse><ellipse cx="130" cy="574" rx="72" ry="24" opacity="0.22"></ellipse></g>
+<path class="n" d="M563 553 L640 532 V602 Z" opacity="0.22" style="fill: var(--glow)"></path>
+<g transform="translate(344 513) scale(1.15)">
+<ellipse cx="100" cy="77" rx="96" ry="4" fill="#000000" opacity="0.2"></ellipse>
+<circle cx="28" cy="25" r="12" fill="#161616"></circle><circle cx="28" cy="25" r="5.5" fill="#70757a"></circle>
+<path d="M62 29 V14 H46 L40 29" stroke="#26282b" stroke-width="2.5" stroke-linejoin="round" fill="none"></path>
+<path d="M6 52 V31 Q6 29 8 29 H66 L72 10 Q73 8 76 8 H122 Q126 8 128 11 L141 29 L184 32 Q194 33 194 41 V52 Z" fill="#f6f6f3" stroke="#33363a" stroke-width="1.2"></path>
+<path d="M77 13 H97 V28 H73 Z M101 13 H121 L132 28 H101 Z" fill="#2b3640"></path>
+<path d="M99 29 V46 M70 29 V46 M136 29 V46" stroke="#c2c2bd" stroke-width="1" fill="none"></path>
+<path d="M64 47 H136 V52 H64 Z M184 44 H198 L196 52 H184 Z M2 44 H10 V52 H4 Z" fill="#26282b"></path>
+<path d="M23 55 A21 21 0 0 1 65 55 Z M135 55 A21 21 0 0 1 177 55 Z" fill="#26282b"></path>
+<circle cx="44" cy="59" r="18" fill="#141414"></circle><circle cx="156" cy="59" r="18" fill="#141414"></circle>
+<circle cx="44" cy="59" r="8" fill="#8d9195"></circle><circle cx="156" cy="59" r="8" fill="#8d9195"></circle>
+<circle cx="44" cy="59" r="3" fill="#26282b"></circle><circle cx="156" cy="59" r="3" fill="#26282b"></circle>
+<path d="M96 8 H125" stroke="#26282b" stroke-width="1.5" fill="none"></path>
+<g fill="#26282b"><circle cx="100" cy="5" r="3"></circle><circle cx="107" cy="5" r="3"></circle><circle cx="114" cy="5" r="3"></circle><circle cx="121" cy="5" r="3"></circle></g>
+<g class="n" style="fill: var(--glow)"><circle cx="100" cy="5" r="2.1"></circle><circle cx="107" cy="5" r="2.1"></circle><circle cx="114" cy="5" r="2.1"></circle><circle cx="121" cy="5" r="2.1"></circle></g>
+<rect x="186" y="33" width="7" height="4" fill="#ffd98a"></rect>
+<rect x="6" y="32" width="3" height="8" fill="#c8362b"></rect>
+</g>
+</svg>
+<div style="position: relative; display: flex; flex-direction: column; height: 100%">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--s1); border-bottom: 1px solid var(--ln); font: 13px/18px system-ui,-apple-system,Segoe UI,sans-serif">
+<span style="font-weight: 600">Fuel plan for the desert loop</span>
+<span style="color: var(--mu)">{{ m.label }}</span>
+<span aria-hidden="true" style="margin-left: auto; display: flex; gap: 6px">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--s0)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ac)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--ok)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--wn)"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--mu); background: var(--pr)"></span>
+</span>
+</div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 26px">
+<div style="align-self: flex-end; max-width: 440px; display: flex; align-items: stretch; background: #fbfaf6; color: #17130f; border: 2px solid #17130f; border-radius: 6px; overflow: hidden">
+<span aria-hidden="true" style="display: flex; align-items: center; padding: 0 12px; background: #17130f; color: #fbfaf6; font-weight: 800; font-size: 22px; letter-spacing: 1px">79</span>
+<p style="margin: 0; font-size: 15px; line-height: 23px; padding: 10px 14px">Plan fuel stops for Saturday's 340-mile desert loop.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--s1); border: 1px dashed var(--ln); border-radius: 4px; font: 12.5px/18px ui-monospace,Consolas,monospace">
+<span style="font-weight: 700; color: var(--ac)">CP 2</span><span>Read routes/desert-loop.gpx</span><span style="margin-left: auto; color: var(--mu)">0.4 s</span>
+</div>
+<div style="background: var(--s1); border: 1px solid var(--ln); border-radius: 4px; overflow: hidden">
+<div aria-hidden="true" style="height: 8px; background: repeating-linear-gradient(135deg, var(--tx) 0 10px, var(--hz) 10px 20px)"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px">
+<h2 style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase">Two fuel stops</h2>
+<p style="margin: 0; font-size: 15px; line-height: 23px">Soft sand cuts range to about 190 miles, so the loop needs two stops. Top off at mile 118 and again at mile 231.</p>
+<pre style="margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--s2); border: 1px solid var(--ln); font: 12.5px/18px ui-monospace,Consolas,monospace; white-space: pre-wrap"><span style="color: var(--ac)">const</span> <span style="color: var(--wn)">range</span> = <span style="color: var(--wn)">tankGal</span> * <span style="color: var(--wn)">mpg</span> * <span style="color: var(--pr)">0.9</span>  <span style="color: var(--mu)">// keep 10% back</span></pre>
+</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 18px; padding: 8px 12px; background: var(--s1); border: 1px solid var(--ln); font-size: 12.5px; line-height: 18px; white-space: nowrap; border-radius: 6px"><span style="font-weight: 700; letter-spacing: 1px">FUEL</span><span aria-hidden="true" style="display: block; flex: none; width: 150px; height: 8px; background: var(--ln); overflow: hidden; border-radius: 2px"><span style="display: block; width: 62%; height: 100%; background: var(--ac)"></span></span><span style="color: var(--mu)">62% context left</span><span style="margin-left: auto; color: var(--mu)">Race mile 214</span><span style="font-weight: 600; color: var(--ac)">Spooling up…</span></div>
+<div style="display: flex; align-items: center; margin: 10px 18px 16px; padding: 12px 14px; background: var(--s2); border: 1px solid var(--ln); border-radius: 12px; font: 14px/20px system-ui,-apple-system,Segoe UI,sans-serif; color: var(--mu)">
+<span>Reply to Claude…</span><span style="margin-left: auto; font-size: 12px">The message box keeps the app's own look</span>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+return { modes: [{ cls: 'day', label: 'Light mode' }, { cls: 'night', label: 'Dark mode' }] };
+}
+}
+</script>
+</body>
+</html>
