@@ -78,6 +78,9 @@ test('/scene with a name sets that scene and stores it', async ($, on) => {
     const ran = await $.command.run(typed(key))
     expect(backdropOf(themes.at(-1))).toBe(key)
     expect(saved.at(-1)).toBe(key)
+    // The art is never blurred behind the panels.
+    const backdrop = themes.at(-1)?.backdrop
+    expect(backdrop !== undefined && 'glass' in backdrop && backdrop.glass !== false ? backdrop.glass?.blur : undefined).toBe(0)
     expect(ran.text).toMatch(/^Scene: /)
   }
 })

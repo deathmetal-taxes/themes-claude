@@ -52,7 +52,7 @@ export const DETAILS: Record<SceneKey, Scene> = {
     button: 'Camp',
     gauge: 'Range',
     words: ['Stoking the fire', 'Airing down', 'Leveling the truck', 'Pitching the tent', 'Brewing coffee', 'Reading the stars'],
-    glass: { blur: 10, tint: '#080d1c', opacity: 0.6 },
+    glass: { blur: 0, tint: '#080d1c', opacity: 0.3 },
     ambience: {
       layers: [
         wind(0.1),
@@ -65,7 +65,7 @@ export const DETAILS: Record<SceneKey, Scene> = {
     button: 'Race',
     gauge: 'Fuel',
     words: ['Spooling up', 'Hitting the whoops', 'Chasing dust', 'Reading the terrain', 'Holding the line', 'Passing in the silt'],
-    glass: { blur: 10, tint: '#080d1c', opacity: 0.6 },
+    glass: { blur: 0, tint: '#080d1c', opacity: 0.3 },
     ambience: {
       layers: [
         { wave: 'saw', notes: ['E1', 'B1'], drone: true, gain: 0.07, filter: { type: 'lowpass', hz: 110, to: 170 }, tremolo: { hz: 9, depth: 0.25 } },
@@ -78,8 +78,8 @@ export const DETAILS: Record<SceneKey, Scene> = {
     button: 'Roadbook',
     gauge: 'Range',
     words: ['Checking the roadbook', 'Plotting waypoints', 'Reading the map', 'Marking the turn', 'Scouting the line', 'Resetting the trip meter'],
-    // The moonlit valley is the lightest scene, so its panels are frosted more.
-    glass: { blur: 14, tint: '#070b18', opacity: 0.72 },
+    // The moonlit valley is the lightest scene, so its panels are tinted a little darker.
+    glass: { blur: 0, tint: '#070b18', opacity: 0.42 },
     ambience: {
       layers: [
         wind(0.12),
@@ -91,7 +91,7 @@ export const DETAILS: Record<SceneKey, Scene> = {
     button: 'Cockpit',
     gauge: 'Fuel',
     words: ['Shifting to 4H', 'Locking the diff', 'Watching the gauges', 'Dialing in the shocks', 'Flipping on the lights', 'Feathering the throttle'],
-    glass: { blur: 10, tint: '#080d1c', opacity: 0.62 },
+    glass: { blur: 0, tint: '#080d1c', opacity: 0.3 },
     ambience: {
       layers: [
         { wave: 'triangle', notes: ['E1', 'E2'], drone: true, gain: 0.08, filter: { type: 'lowpass', hz: 140 }, tremolo: { hz: 6, depth: 0.15 } },
@@ -110,13 +110,14 @@ const CUES: NonNullable<ThemeSound['cues']> = {
   error: { layers: [{ wave: 'triangle', notes: ['E3', 'D#3'], step: 0.14, gain: 0.14, release: 0.35 }] } satisfies ThemeCue,
 }
 
-// Boxes dark and solid enough that the app's light text stays readable over any scene.
-const PANEL = '#090e1ed9'
+// See-through boxes, so the scene shows behind the words. They stay dark enough for the
+// app's light text: under about 0.55 the app may judge the words unreadable and drop the box.
+const PANEL = '#090e1e99'
 const EDGE = '#ffffff1f'
 
 const STYLE: ThemeStyle = {
   UserMessage: {
-    backgroundColor: '#222a4ee6',
+    backgroundColor: '#222a4eb3',
     borderColor: '#ffffff26',
     borderWidth: 1,
     radius: [18, 18, 4, 18],
