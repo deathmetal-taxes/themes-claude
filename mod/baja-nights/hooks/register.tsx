@@ -107,7 +107,8 @@ export const register: Register = on => {
     return <Svg source={scene.svg} alt={scene.alt} isInteractive />
   })
 
-  // The band above the prompt: a fuel gauge for the context window, and the scene switch.
+  // The band above the prompt: a fuel gauge for the context window, the trail-talk
+  // word while a turn runs, and the scene switch.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey || e.surface !== 'desktop') {
       return next(e)
@@ -115,6 +116,7 @@ export const register: Register = on => {
     const { Box, Button, Text } = $.ui.resolve(e)
     const scene = await read($, current)
     const left = await read($, fuel)
+    const word = e.props.isWorking ? await read($, trail) : ''
     const detail = DETAILS[scene]
 
     return (
@@ -127,6 +129,11 @@ export const register: Register = on => {
         )}
         <Text dimColor>{left === null ? 'Full tank' : `${left}% context left`}</Text>
         <Box flexGrow={1} />
+        {word !== '' && (
+          <Box key="word">
+            <Text color="claude">{word}…</Text>
+          </Box>
+        )}
         <Button
           key="scene"
           label={`Scene: ${detail.button}`}

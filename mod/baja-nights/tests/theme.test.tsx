@@ -120,6 +120,8 @@ test('each scene draws a pure vector backdrop the app will keep', async ($, on) 
       expect(source.length).toBeLessThan(LIMIT)
       expect(source).toMatch(/preserveAspectRatio="x(Mid|Max)YMid slice"/)
       expect(/<image|href|url\(|data:|<\?|\\/.test(source)).toBe(false)
+      // No control character but a line feed: a carriage return would count as one.
+      expect(/[\u0000-\u0009\u000b-\u001f\u007f]/.test(source)).toBe(false)
       expect(String(svg?.props.alt).length).toBeGreaterThan(20)
       await ui.unmount()
     }
@@ -173,6 +175,11 @@ test('the plain working word becomes trail talk, and a real step is left alone',
   expect(shown).not.toBe('Working')
   expect(shown.length).toBeGreaterThan(5)
   await plain.unmount()
+
+  // The band says the same word while the turn runs.
+  const band = await $.ui.mount({ ...BAND, props: { ...BAND.props, isWorking: true } })
+  expect((await band.find({ key: 'word' }))?.text).toBe(`${shown}…`)
+  await band.unmount()
 
   const step = await spinner('Creating notes.md')
   expect((await step.find({ type: 'Text' }))?.text).toBe('Creating notes.md')

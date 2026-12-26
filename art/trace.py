@@ -115,7 +115,7 @@ def main():
         eps *= 1.15
         min_area *= 1.25
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="{a.par}">\n{body}\n</svg>\n'
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     print(f"{a.out}: {len(svg)} chars, {w}x{h}, eps {eps:.2f}, min area {min_area:.0f}")
     print("palette:", " ".join(hexes))

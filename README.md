@@ -21,14 +21,10 @@ The theme is a Claude Code mod named `baja-nights`, in `mod/baja-nights/`. It is
 
 - **Scenes.** Type `/scene` to step to the next scene, or `/scene camp`, `/scene race`, `/scene roadbook` or `/scene cockpit` to pick one. The "Scene" button above the message box steps too. The choice is remembered for later sessions.
 - **Fuel gauge.** The row above the message box shows how much of the context window is left, and turns red at 15%.
-- **Trail talk.** While Claude works, the plain "Working" becomes a phrase from the scene, such as "Stoking the fire" or "Shifting to 4H".
+- **Trail talk.** While Claude works, the row above the message box and the plain "Working" line show a phrase from the scene, such as "Stoking the fire" or "Shifting to 4H".
 - **Sound.** Each scene has a quiet synthesized ambience and a few short cues. It is silent until you press the speaker in the session's title bar.
 
-To try it from a checkout, start Claude Code with the mod's folder:
-
-```
-claude --plugin-dir mod/baja-nights
-```
+It is not packaged for installing yet.
 
 To check it:
 

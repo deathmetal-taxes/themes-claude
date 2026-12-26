@@ -30,14 +30,14 @@ const STYLE = `<style>
 .fire{animation:ember 3.4s ease-in-out infinite alternate}
 </style>`
 
-const REFUSED = [/<\?/, /<!DOCTYPE/i, /<image/i, /href/i, /url\(/i, /\\/, /@import/i, /@font-face/i, /data:/i, /foreignObject/i, /&(?!amp;|lt;|gt;|quot;|apos;)/]
+const REFUSED = [/<\?/, /<!DOCTYPE/i, /<image/i, /href/i, /url\(/i, /\\/, /@import/i, /@font-face/i, /data:/i, /foreignObject/i, /&(?!amp;|lt;|gt;|quot;|apos;)/, /[\u0000-\u0008\u000b-\u001f\u007f]/]
 
 let out = '// Written by mod/build-scenes.mjs from the traced paintings in art/out. Do not edit by hand.\n\n'
 out += 'export type SceneKey = ' + scenes.map(s => `'${s.key}'`).join(' | ') + '\n\n'
 out += 'export const SCENES: Record<SceneKey, { name: string; alt: string; svg: string }> = {\n'
 
 for (const s of scenes) {
-  const traced = readFileSync(join(here, '..', 'art', 'out', `${s.key}.svg`), 'utf8').trim()
+  const traced = readFileSync(join(here, '..', 'art', 'out', `${s.key}.svg`), 'utf8').replace(/\r\n?/g, '\n').trim()
   if (!traced.endsWith('</svg>') || !traced.includes(`preserveAspectRatio="${s.par}"`)) throw new Error(`${s.key}: not the trace this script expects`)
   const overlay = `${STYLE}\n<g fill="none" stroke="#dfe6ff" stroke-linecap="round">${stars(s.sky)}</g>\n${s.lights}\n`
   const svg = traced.slice(0, -'</svg>'.length) + overlay + '</svg>'
