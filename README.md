@@ -2,7 +2,7 @@
 
 A dark theme for the Claude desktop app's Code tab, built around overlanding and Baja racing, with a white pre-runner in every scene.
 
-**Status: first build.** The theme is written and its checks pass. It still needs a look in the app, where the scenes, see-through boxes and sound actually draw and play.
+**Status: first build.** The theme works in the desktop app and can be installed from this repository.
 
 ## The scenes
 
@@ -24,9 +24,25 @@ The theme is a Claude Code mod named `baja-nights`, in `mod/baja-nights/`. It is
 - **Trail talk.** While Claude works, the row above the message box and the plain "Working" line show a phrase from the scene, such as "Stoking the fire" or "Shifting to 4H".
 - **Sound.** Each scene has a quiet synthesized ambience and a few short cues. It is silent until you press the speaker in the session's title bar.
 
-It is not packaged for installing yet.
+### Installing it
 
-To check it:
+From a shell:
+
+```
+claude plugin install baja-nights --marketplace deathmetal-taxes/themes-claude
+```
+
+At the prompt of a terminal session:
+
+```
+/plugin install baja-nights --marketplace deathmetal-taxes/themes-claude
+```
+
+In the desktop app, click + next to the message box, then Plugins, then Add marketplace with `deathmetal-taxes/themes-claude`, then Add plugin.
+
+The theme then loads in every new session. In a session that is already open, run `/reload-plugins`.
+
+### Checking it
 
 ```
 claude plugin validate mod/baja-nights

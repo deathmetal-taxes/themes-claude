@@ -1,0 +1,11 @@
+{
+  "name": "themes-claude",
+  "owner": { "name": "deathmetal-taxes" },
+  "plugins": [
+    {
+      "name": "baja-nights",
+      "source": "./mod/baja-nights",
+      "description": "A dark overlanding and Baja racing theme: four night desert scenes with a white pre-runner, a fuel gauge for context, and trail-talk status words."
+    }
+  ]
+}
