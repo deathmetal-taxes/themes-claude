@@ -1,0 +1,6 @@
+{
+  "name": "baja-nights",
+  "version": "0.1.0",
+  "description": "A dark overlanding and Baja racing theme: four night desert scenes with a white pre-runner, a fuel gauge for context, and trail-talk status words.",
+  "types": "./types/index.d.ts"
+}

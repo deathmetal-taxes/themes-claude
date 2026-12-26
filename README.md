@@ -2,26 +2,48 @@
 
 A dark theme for the Claude desktop app's Code tab, built around overlanding and Baja racing, with a white pre-runner in every scene.
 
-**Status: work in progress.** All four scenes are painted, traced and previewed. The theme itself (the mod you install) is not built yet.
+**Status: first build.** The theme is written and its checks pass. It still needs a look in the app, where the scenes, see-through boxes and sound actually draw and play.
 
-## The plan
+## The scenes
 
-Four night scenes behind the chat, switched with a slash command or a button by the prompt:
+Four night scenes behind the chat:
 
 | Scene | What it shows | State |
 | --- | --- | --- |
-| Camp After Dark | Desert camp, rooftop tent, campfire and lantern under the stars | Painted and traced |
-| Race Day | The night stage: roof lights blazing and a plume of lit dust | Painted and traced |
-| Roadbook | A map on the tailgate above a road winding across a moonlit valley | Painted and traced |
-| Cockpit | The view from the driver's seat: glowing gauges and headlights on the track | Painted and traced |
+| Camp After Dark | Desert camp, rooftop tent, campfire and lantern under the stars | In the theme |
+| Race Day | The night stage: roof lights blazing and a plume of lit dust | In the theme |
+| Roadbook | A map on the tailgate above a road winding across a moonlit valley | In the theme |
+| Cockpit | The view from the driver's seat: glowing gauges and headlights on the track | In the theme |
 
-Extras planned for every scene: a fuel-gauge readout for context left, trail-talk status words, and quiet synthesized sound.
+## The theme
+
+The theme is a Claude Code mod named `baja-nights`, in `mod/baja-nights/`. It is dark only and draws in the Claude desktop and mobile apps, not in a terminal.
+
+- **Scenes.** Type `/scene` to step to the next scene, or `/scene camp`, `/scene race`, `/scene roadbook` or `/scene cockpit` to pick one. The "Scene" button above the message box steps too. The choice is remembered for later sessions.
+- **Fuel gauge.** The row above the message box shows how much of the context window is left, and turns red at 15%.
+- **Trail talk.** While Claude works, the plain "Working" becomes a phrase from the scene, such as "Stoking the fire" or "Shifting to 4H".
+- **Sound.** Each scene has a quiet synthesized ambience and a few short cues. It is silent until you press the speaker in the session's title bar.
+
+To try it from a checkout, start Claude Code with the mod's folder:
+
+```
+claude --plugin-dir mod/baja-nights
+```
+
+To check it:
+
+```
+claude plugin validate mod/baja-nights
+claude plugin test mod/baja-nights
+```
 
 ## What is here
 
 - `art/src/` holds the source paintings, one folder per scene. A `-clean` copy has small flaws painted out before tracing: stray badge-like marks on the camp truck, and the moon in the roadbook scene, which is redrawn as its own shape. `cockpit-lhd.png` is the cockpit painting mirrored so the steering wheel is on the left.
 - `art/out/` holds the traced scenes as SVG, ready to sit behind the chat.
 - `art/trace.py` turns a painting into a flat-color SVG with a paint-by-numbers finish.
+- `art/overlays.mjs` holds what sits on top of each painting: the stars, the glows and the roadbook moon.
+- `mod/baja-nights/` is the theme. `hooks/scenes.ts` is written by `mod/build-scenes.mjs`, which merges each traced scene with its stars and glows into one drawing. Run `node mod/build-scenes.mjs` after retracing a painting.
 - `canvas/` holds the preview boards: the four early concepts in light and dark (`build.mjs`) and the four traced scenes behind a sample chat (`build-traced.mjs`).
 
 ## Tracing a painting
