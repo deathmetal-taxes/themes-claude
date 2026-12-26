@@ -135,9 +135,23 @@ const STYLE: ThemeStyle = {
 export const look = (scene: SceneKey, level: 0 | 1 | 2): ThemeSetArgs => ({
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { scene, glass: DETAILS[scene].glass },
+  backdrop: { scene: backdropName(scene), glass: DETAILS[scene].glass },
   ...(level < 2 ? { style: STYLE } : {}),
   ...(level < 1 ? { sound: { ambience: DETAILS[scene].ambience, cues: CUES } } : {}),
 })
 
 export const isScene = (name: string): name is SceneKey => (ORDER as readonly string[]).includes(name)
+
+// A backdrop is told apart by its own name, not by who the app says set it: an installed
+// plugin is named differently from one loaded from a folder.
+const PREFIX = 'baja-nights-'
+
+/** The name a scene's backdrop is set under. */
+export const backdropName = (scene: SceneKey): string => `${PREFIX}${scene}`
+
+/** The scene a backdrop's name stands for, or undefined for another theme's backdrop. */
+export const sceneOf = (backdrop: string): SceneKey | undefined => {
+  const key = backdrop.startsWith(PREFIX) ? backdrop.slice(PREFIX.length) : ''
+
+  return isScene(key) ? key : undefined
+}

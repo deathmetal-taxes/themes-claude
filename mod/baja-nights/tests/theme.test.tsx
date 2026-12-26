@@ -48,8 +48,9 @@ const BAND = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 4, bodyColumns: 80, scroll: { offset: 0, bodyRows: 4 }, view: {} },
 } as const
 
+/** The scene a theme's backdrop is for: its name with the theme's prefix taken off. */
 const backdropOf = (theme: ThemeSetArgs | undefined) =>
-  theme?.backdrop !== undefined && 'scene' in theme.backdrop ? theme.backdrop.scene : undefined
+  theme?.backdrop !== undefined && 'scene' in theme.backdrop ? theme.backdrop.scene?.replace(/^baja-nights-/, '') : undefined
 
 test('a new session starts on the camp scene, with sound and styles', async ($, on) => {
   const { themes } = engine(on)
@@ -107,13 +108,15 @@ test('each scene draws a pure vector backdrop the app will keep', async ($, on) 
   engine(on)
   await $.session.start(START)
 
+  // The app names an installed plugin differently from one loaded from a folder,
+  // so the art must draw whatever name the backdrop carries.
   for (const key of KEYS) {
-    for (const surface of ['desktop', 'mobile'] as const) {
+    for (const [surface, setBy] of [['desktop', 'baja-nights@themes-claude'], ['mobile', 'baja-nights']] as const) {
       const ui = await $.ui.mount({
         plugin: 'baja-nights',
         component: 'Backdrop',
         surface,
-        props: { scene: key, plugin: 'baja-nights', glass: { blur: 10, opacity: 0.6 } },
+        props: { scene: `baja-nights-${key}`, plugin: setBy, glass: { blur: 0, opacity: 0.3 } },
       })
       const svg = await ui.find({ type: 'Svg' })
       const source = String(svg?.props.source)
@@ -210,4 +213,24 @@ test('the fuel light comes on once when context runs low', async ($, on) => {
   await $.turn.complete(turn)
   await $.turn.complete(turn)
   expect(toasts).toEqual(['Fuel light on: 12% context left'])
+})
+
+test("another theme's backdrop is left to its own plugin", async ($, on) => {
+  engine(on)
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>engine</Text>
+  })
+  await $.session.start(START)
+  const ui = await $.ui.mount({
+    plugin: 'baja-nights',
+    component: 'Backdrop',
+    surface: 'desktop',
+    props: { scene: 'camp', plugin: 'someone-else', glass: false },
+  })
+
+  expect(await ui.find({ type: 'Svg' })).toBeUndefined()
+  expect((await ui.find({ type: 'Text' }))?.text).toBe('engine')
+  await ui.unmount()
 })

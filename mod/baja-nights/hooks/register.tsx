@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, ThemeResult } from 'claude-code'
 
-import { DETAILS, ORDER, UNPAINTED, isScene, look } from './look'
+import { DETAILS, ORDER, UNPAINTED, isScene, look, sceneOf } from './look'
 import { SCENES } from './scenes'
 import type { SceneKey } from './scenes'
 
@@ -96,13 +96,13 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    const isOurs = e.props.plugin === $.plugin.name
+    const key = sceneOf(e.props.scene)
 
-    if (!isOurs || (e.surface !== 'desktop' && e.surface !== 'mobile')) {
+    if (key === undefined || (e.surface !== 'desktop' && e.surface !== 'mobile')) {
       return next(e)
     }
     const { Svg } = $.ui.resolve(e)
-    const scene = SCENES[isScene(e.props.scene) ? e.props.scene : FIRST]
+    const scene = SCENES[key]
 
     return <Svg source={scene.svg} alt={scene.alt} isInteractive />
   })
